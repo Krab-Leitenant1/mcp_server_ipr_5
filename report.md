@@ -1,6 +1,6 @@
 # Отчет по ДЗ 5
 
-Я нарешал на **6 баллов**
+Я нарешал на **10 баллов**
 
 ## 4. Готовый инструмент на localhost
 
@@ -113,9 +113,42 @@ content-length: 175
 ## 8. Контейнер на ВМ
 
 - Мои команды сборки и запуска:
+### Команды:  
+`docker build -t mcp_server . `  
+`docker run --name mcp-server -p 127.0.0.1:8080:8000 mcp_server`
 - Вывод одного сеанса на ВМ: `docker ps`, список инструментов и вызов поиска с результатом:
+### Результат docker ps: 
 
+CONTAINER ID   IMAGE        COMMAND                  CREATED          STATUS              PORTS                      NAMES  
+8ed4bcd885b8   mcp_server   "python3 server.py -…"   15 minutes ago   Up About a minute   127.0.0.1:8080->8000/tcp   mcp-server  
+
+### Результат вызова tools/list:  
+HTTP/1.1 200 OK  
+date: Sun, 13 Dec 2026 11:00:48 GMT  
+server: uvicorn  
+content-type: application/json  
+content-length: 767  
+
+{"jsonrpc":"2.0","id":2,"result":{"tools":[{"description":"Проверить связь с сервером","inputSchema":{"properties":{},"type":"object","title":"pingArguments"},"name":"ping","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"pingOutput"}},{"description":"Найти аудиторию клуба по точному идентификатору","inputSchema":{"properties":{"club_id":{"title":"Club Id","type":"string"}},"required":["club_id"],"type":"object","title":"lookup_club_roomArguments"},"name":"lookup_club_room","outputSchema":{"properties":{"result":{"title":"Result","type":"string"}},"required":["result"],"type":"object","title":"lookup_club_roomOutput"}}]}}
+
+### Результат вызова в tools/call функции lookup_club_room для клуба `orbit`: 
+HTTP/1.1 200 OK  
+date: Sun, 13 Dec 2026 11:05:05 GMT  
+server: uvicorn   
+content-type: application/json  
+content-length: 135  
+ 
+{"jsonrpc":"2.0","id":3,"result":{"content":[{"text":"Б-204","type":"text"}],"isError":false,"structuredContent":{"result":"Б-204"}}}
 ## 10. Вопрос ассистенту
 
-- Название клиента и способ подключения к серверу на ВМ (без секретов):
+- Название клиента и способ подключения к серверу на ВМ (без секретов): 
+**В работе я использовал Codex CLI и модель GPT-6.2-Sol**  
+Я локально запустил **Docker container** с сервером и добавил его в список mcp серверов codex командой `codex mcp add club-server --url http://127.0.0.1:18000/mcp` после чего агент уже увидел сам mcp сервер  
 - Запись диалога или скриншоты: вопрос, имя вызванного инструмента, аргументы, результат, итоговый ответ:
+### Скриншоты - список mcp серверов у Codex CLI и диалог с агентом  
+
+
+
+![Список](screenshot1.bmp)
+
+![Диалог](screenshot.png)
